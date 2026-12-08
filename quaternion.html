@@ -5,119 +5,149 @@
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
 <html>
-	<head>
-		<title>Mattéo Clémot</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="icon" type="image/png" href="icon.png">
-		<meta name="robots" content="noindex, nofollow" />
-	</head>
-	<body class="is-preload">
 
-		<!-- Header -->
-			<div id="header">
+<head>
+	<title>Mattéo Clémot</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<link rel="icon" type="image/png" href="icon.png">
+	<meta name="robots" content="noindex, nofollow" />
+</head>
 
-				<div class="top">
+<body class="is-preload">
 
-					<!-- Logo -->
-						<div id="logo">
-							<a href="index.html">
-								<span class="image"><img src="icon.png" alt="" width=64 height=64 /></span>
-								<h1 id="title">Mattéo Clémot</h1>
-								<p>Postdoctoral researcher</p>
-							</a>
-						</div>
+	<!-- Header -->
+	<div id="header">
 
-					<!-- Nav -->
-						<nav id="nav">
-							<ul>
-								<li><a href="index.html" id="top-link"><span class="icon solid fa-home">Home</span></a></li>
-								<li><div style='background-color: #3a3a3a; min-height: 1px; margin-right: 10%; margin-left: 10%;'></div></li>
-								<li><a href="glsl.html" id="code-link"><span class="icon solid fa-code">Snippets</span></a></li>
-							</ul>
-						</nav>
+		<div class="top">
 
+			<!-- Logo -->
+			<div id="logo">
+				<a href="index.html">
+					<span class="image"><img src="icon.png" alt="" width=64 height=64 /></span>
+					<h1 id="title">Mattéo Clémot</h1>
+					<p>Postdoctoral researcher</p>
+				</a>
+			</div>
+
+			<!-- Nav -->
+			<nav id="nav">
+				<ul>
+					<li><a href="index.html" id="top-link"><span class="icon solid fa-home">Home</span></a></li>
+					<li>
+						<div style='background-color: #3a3a3a; min-height: 1px; margin-right: 10%; margin-left: 10%;'></div>
+					</li>
+					<li><a href="glsl.html" id="code-link"><span class="icon solid fa-code">Snippets</span></a></li>
+				</ul>
+			</nav>
+
+		</div>
+
+		<div class="bottom">
+
+			<!-- Social Icons -->
+			<ul class="icons">
+				<li><a href="https://github.com/MClemot" class="icon brands fa-github"><span class="label">Github</span></a></li>
+				<li><a href="mailto:matteo.clemot@ens-lyon.fr" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+				<li><a href="https://orcid.org/0009-0000-2524-0244" class="icon brands fa-orcid"><span class="label">Orcid</span></a></li>
+			</ul>
+
+		</div>
+
+	</div>
+
+	<!-- Main -->
+	<div id="main">
+		<!-- Home -->
+		<section id="home" class="two">
+			<header>
+				<h2>Quaternionic Julia set sphere-tracing rendering</h2>
+			</header>
+			<div class="container">
+				<div class="row">
+					<div class="col-3 col-12-mobile" id="control">
+						<table>
+							<col width="50%">
+							<col width="50%">
+							<tr>
+								<td><span>\(q_x\): </span><span id="label_x">-1.0</span>
+									<div><input type="range" min="-2" max="2" step=".1" value="-1." class="slider" id="slider_x" style="width: 125%;"></div>
+								</td>
+								<td><span>\(q_y\): </span><span id="label_y">0.2</span>
+									<div><input type="range" min="-2" max="2" step=".1" value="0.2" class="slider" id="slider_y" style="width: 125%;"></div>
+								</td>
+							</tr>
+							<tr>
+								<td><span>\(q_z\): </span><span id="label_z">0.0</span>
+									<div><input type="range" min="-2" max="2" step=".1" value="0.0" class="slider" id="slider_z" style="width: 125%;"></div>
+								</td>
+								<td><span>\(q_w\): </span><span id="label_w">0.0</span>
+									<div><input type="range" min="-2" max="2" step=".1" value="0.0" class="slider" id="slider_w" style="width: 125%;"></div>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<div><span>k: </span><input id="number_k" min=".2" step=".1" type="number" value=".8" style="width: 125%;"></div>
+								</td>
+								<td>
+									<div><span>e: </span><input id="number_eps" step=".0001" type="number" value=".002" style="width: 125%;"></div>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<div><span style="font-size:15pt;">Diffuse </span><input type="color" value="#ffffff" class="colorpicker" id="color_gra"></div>
+								</td>
+								<td>
+									<div><span style="font-size:15pt;">Background </span><input type="color" value="#770000" class="colorpicker" id="color_grb"></div>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<div><span style="font-size:15pt;">Light \(\theta\): </span><span id="label_th_l" style="font-size:15pt;">180</span></div>
+									<div><input min="0" max="360" step="1" type="range" value="180" class="slider" id="slider_th_l" style="width: 125%;"></div>
+								</td>
+								<td>
+									<div><span style="font-size:15pt;">Light \(\phi\): </span><span id="label_phi_l" style="font-size:15pt;">45</span></div>
+									<div><input min="-90" max="90" step="1" type="range" value="45" class="slider" id="slider_phi_l" style="width: 125%;"></div>
+								</td>
+							</tr>
+						</table>
+						<label>Shadows </label><input type="checkbox" id="check_shadows" style="appearance: checkbox;">
+					</div>
+
+					<div class="col-9 col-12-mobile">
+						<div id="container"></div>
+					</div>
 				</div>
-
-				<div class="bottom">
-
-					<!-- Social Icons -->
-						<ul class="icons">
-							<li><a href="https://github.com/MClemot" class="icon brands fa-github"><span class="label">Github</span></a></li>
-							<li><a href="mailto:matteo.clemot@ens-lyon.fr" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-							<li><a href="https://orcid.org/0009-0000-2524-0244" class="icon brands fa-orcid"><span class="label">Orcid</span></a></li>
-						</ul>
-
-				</div>
-
 			</div>
+		</section>
+	</div>
 
-		<!-- Main -->
-			<div id="main">
-				<!-- Home -->
-					<section id="home" class="two">
-						<header>
-							<h2>Quaternionic Julia set sphere-tracing rendering</h2>
-						</header>
-						<div class="container">
-							<div class="row">           
-					            <div class="col-3 col-12-mobile" id="control">
-						            <table>
-									<col width = "50%">
-									<col width = "50%">
-									<tr>
-										<td><span>\(q_x\): </span><span id="label_x">-1.0</span><div><input type="range" min="-2" max="2" step=".1" value="-1." class="slider" id="slider_x" style="width: 125%;"></div></td>
-										<td><span>\(q_y\): </span><span id="label_y">0.2</span><div><input type="range" min="-2" max="2" step=".1" value="0.2" class="slider" id="slider_y" style="width: 125%;"></div></td>
-									</tr><tr>
-										<td><span>\(q_z\): </span><span id="label_z">0.0</span><div><input type="range" min="-2" max="2" step=".1" value="0.0" class="slider" id="slider_z" style="width: 125%;"></div></td>
-										<td><span>\(q_w\): </span><span id="label_w">0.0</span><div><input type="range" min="-2" max="2" step=".1" value="0.0" class="slider" id="slider_w" style="width: 125%;"></div></td>
-									</tr><tr>
-										<td><div><span>k: </span><input id="number_k"   min=".2" step=".1" type="number" value=".8" style="width: 125%;"></div></td>
-										<td><div><span>e: </span><input id="number_eps" step=".0001" type="number" value=".002" style="width: 125%;"></div></td>
-									</tr>
-									<tr>
-										<td><div><span style="font-size:15pt;">Diffuse </span><input type="color" value="#ffffff" class="colorpicker" id="color_gra"></div></td>
-										<td><div><span style="font-size:15pt;">Background </span><input type="color" value="#770000" class="colorpicker" id="color_grb"></div></td>
-									</tr>
-									<tr>
-										<td><div><span style="font-size:15pt;">Light \(\theta\): </span><span id="label_th_l" style="font-size:15pt;">180</span></div><div><input  min="0"  max="360" step="1" type="range" value="180" class="slider" id="slider_th_l" style="width: 125%;"></div></td>
-										<td><div><span style="font-size:15pt;">Light \(\phi\): </span><span id="label_phi_l" style="font-size:15pt;">45</span></div><div><input  min="-90"  max="90" step="1" type="range" value="45" class="slider" id="slider_phi_l" style="width: 125%;"></div></td>
-									</tr>
-									</table>
-						            <label>Shadows </label><input type="checkbox" id="check_shadows" style="appearance: checkbox;">
-					            </div>
-					            
-					            <div class="col-9 col-12-mobile">
-					                <div id="container"></div>
-					            </div>
-					        </div>
-					    </div>
-					</section>
-			</div>
+	<!-- Footer -->
+	<div id="footer">
 
-		<!-- Footer -->
-			<div id="footer">
+		<!-- Copyright -->
+		<ul class="copyright">
+			<li>&copy; Mattéo Clémot. All rights reserved.</li>
+			<li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+		</ul>
 
-				<!-- Copyright -->
-					<ul class="copyright">
-						<li>&copy; Mattéo Clémot. All rights reserved.</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
-					</ul>
+	</div>
 
-			</div>
+	<!-- Scripts -->
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/jquery.scrolly.min.js"></script>
+	<script src="assets/js/jquery.scrollex.min.js"></script>
+	<script src="assets/js/browser.min.js"></script>
+	<script src="assets/js/breakpoints.min.js"></script>
+	<script src="assets/js/util.js"></script>
+	<script src="assets/js/main.js"></script>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+	<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+	<script src="three.min.js"></script>
+	<script src="fractals/loadShader.js"></script>
+	<script src="fractals/quaternion.js"></script>
+</body>
 
-			<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-			<script src="three.min.js"></script>
-	        <script src="fractals/loadShader.js"></script>
-	        <script src="fractals/quaternion.js"></script>
-	</body>
 </html>

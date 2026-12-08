@@ -5,108 +5,114 @@
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
 <html>
-	<head>
-		<title>Mattéo Clémot</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="icon" type="image/png" href="icon.png">
-		<!--link href="https://cdn.jsdelivr.net/npm/round-slider@1.6.1/dist/roundslider.min.css" rel="stylesheet"/-->
-  		<meta name="robots" content="noindex, nofollow" />
-	</head>
-	<body class="is-preload">
 
-		<!-- Header -->
-			<div id="header">
+<head>
+	<title>Mattéo Clémot</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<link rel="icon" type="image/png" href="icon.png">
+	<!--link href="https://cdn.jsdelivr.net/npm/round-slider@1.6.1/dist/roundslider.min.css" rel="stylesheet"/-->
+	<meta name="robots" content="noindex, nofollow" />
+</head>
 
-				<div class="top">
+<body class="is-preload">
 
-					<!-- Logo -->
-						<div id="logo">
-							<a href="index.html">
-								<span class="image"><img src="icon.png" alt="" width=64 height=64 /></span>
-								<h1 id="title">Mattéo Clémot</h1>
-								<p>Postdoctoral researcher</p>
-							</a>
-						</div>
+	<!-- Header -->
+	<div id="header">
 
-					<!-- Nav -->
-						<nav id="nav">
-							<ul>
-								<li><a href="index.html" id="top-link"><span class="icon solid fa-home">Home</span></a></li>
-								<li><div style='background-color: #3a3a3a; min-height: 1px; margin-right: 10%; margin-left: 10%;'></div></li>
-								<li><a href="glsl.html" id="code-link"><span class="icon solid fa-code">Snippets</span></a></li>
-							</ul>
-						</nav>
+		<div class="top">
 
+			<!-- Logo -->
+			<div id="logo">
+				<a href="index.html">
+					<span class="image"><img src="icon.png" alt="" width=64 height=64 /></span>
+					<h1 id="title">Mattéo Clémot</h1>
+					<p>Postdoctoral researcher</p>
+				</a>
+			</div>
+
+			<!-- Nav -->
+			<nav id="nav">
+				<ul>
+					<li><a href="index.html" id="top-link"><span class="icon solid fa-home">Home</span></a></li>
+					<li>
+						<div style='background-color: #3a3a3a; min-height: 1px; margin-right: 10%; margin-left: 10%;'></div>
+					</li>
+					<li><a href="glsl.html" id="code-link"><span class="icon solid fa-code">Snippets</span></a></li>
+				</ul>
+			</nav>
+
+		</div>
+
+		<div class="bottom">
+
+			<!-- Social Icons -->
+			<ul class="icons">
+				<li><a href="https://github.com/MClemot" class="icon brands fa-github"><span class="label">Github</span></a></li>
+				<li><a href="mailto:matteo.clemot@ens-lyon.fr" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+				<li><a href="https://orcid.org/0009-0000-2524-0244" class="icon brands fa-orcid"><span class="label">Orcid</span></a></li>
+			</ul>
+
+		</div>
+
+	</div>
+
+	<!-- Main -->
+	<div id="main">
+		<!-- Home -->
+		<section id="home" class="two">
+			<header>
+				<h2>Newton fractal</h2>
+			</header>
+			<div class="container">
+				<div class="row">
+					<div class="col-3 col-12-mobile" id="control">
+						<div><span>Polynomial coefficients: </span><span>(example: \(1-X^3\rightarrow\) 1 0 0 -1)</span><input type="text" value="1 0 0 1" class="text" id="poly"></div><br />
+						<div><span>Iterations: </span><span id="label_it">50</span><input type="range" min="1" max="200" value="50" class="slider" id="slider_it"></div><br />
+						<div><span>Method:</span>
+							<form>
+								<input type="radio" name="method" id="methodnew" value="new" checked="true" style="appearance: radio;"> Newton<br />
+								<input type="radio" name="method" id="methodhou" value="hou" style="appearance: radio;"> Householder<br />
+								<input type="radio" name="method" id="methodhal" value="hal" style="appearance: radio;"> Halley
+							</form>
+						</div><br />
+						<div><span>Hue offset: </span><span id="label_hue">0</span><input type="range" min="0" max="359" value="0" class="slider" id="slider_hue"></div>
+					</div>
+
+					<div class="col-9 col-12-mobile">
+						<div id="container"></div>
+					</div>
 				</div>
-
-				<div class="bottom">
-
-					<!-- Social Icons -->
-						<ul class="icons">
-							<li><a href="https://github.com/MClemot" class="icon brands fa-github"><span class="label">Github</span></a></li>
-							<li><a href="mailto:matteo.clemot@ens-lyon.fr" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-							<li><a href="https://orcid.org/0009-0000-2524-0244" class="icon brands fa-orcid"><span class="label">Orcid</span></a></li>
-						</ul>
-
-				</div>
-
 			</div>
+		</section>
+	</div>
 
-		<!-- Main -->
-			<div id="main">
-				<!-- Home -->
-					<section id="home" class="two">
-						<header>
-							<h2>Newton fractal</h2>
-						</header>
-						<div class="container">
-							<div class="row">           
-					            <div class="col-3 col-12-mobile" id="control">
-						            <div><span>Polynomial coefficients: </span><span>(example: \(1-X^3\rightarrow\) 1 0 0 -1)</span><input type="text" value="1 0 0 1" class="text" id="poly"></div><br/>
-						            <div><span>Iterations: </span><span id="label_it">50</span><input type="range" min="1" max="200" value="50" class="slider" id="slider_it"></div><br/>
-						            <div><span>Method:</span>
-						                <form>
-						                    <input type="radio" name="method" id="methodnew" value="new" checked="true" style="appearance: radio;"> Newton<br/>
-						                    <input type="radio" name="method" id="methodhou" value="hou" style="appearance: radio;"> Householder<br/>
-						                    <input type="radio" name="method" id="methodhal" value="hal" style="appearance: radio;"> Halley
-						                </form>
-						            </div><br/>
-						            <div><span>Hue offset: </span><span id="label_hue">0</span><input type="range" min="0" max="359" value="0" class="slider" id="slider_hue"></div>
-					            </div>
-					            
-					            <div class="col-9 col-12-mobile">
-					                <div id="container"></div>
-					            </div>
-					        </div>
-					    </div>
-					</section>
-			</div>
+	<!-- Footer -->
+	<div id="footer">
 
-		<!-- Footer -->
-			<div id="footer">
+		<!-- Copyright -->
+		<ul class="copyright">
+			<li>&copy; Mattéo Clémot. All rights reserved.</li>
+			<li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+		</ul>
 
-				<!-- Copyright -->
-					<ul class="copyright">
-						<li>&copy; Mattéo Clémot. All rights reserved.</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
-					</ul>
+	</div>
 
-			</div>
+	<!-- Scripts -->
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/jquery.scrolly.min.js"></script>
+	<script src="assets/js/jquery.scrollex.min.js"></script>
+	<script src="assets/js/browser.min.js"></script>
+	<script src="assets/js/breakpoints.min.js"></script>
+	<script src="assets/js/util.js"></script>
+	<script src="assets/js/main.js"></script>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+	<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+	<script src="three.min.js"></script>
+	<!--script src="https://cdn.jsdelivr.net/npm/round-slider@1.6.1/dist/roundslider.min.js"></script-->
+	<script src="fractals/loadShader.js"></script>
+	<script src="fractals/newton.js"></script>
+</body>
 
-			<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-			<script src="three.min.js"></script>
-			<!--script src="https://cdn.jsdelivr.net/npm/round-slider@1.6.1/dist/roundslider.min.js"></script-->
-	        <script src="fractals/loadShader.js"></script>
-	        <script src="fractals/newton.js"></script>
-	</body>
 </html>
