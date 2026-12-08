@@ -7,6 +7,75 @@
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 */
 
+/* Color palette */
+:root {
+	/* Base */
+	--color-bg: #fff;
+	--color-text: #666;
+	--color-heading: #333;
+	--color-heading-strong: #222;
+	--color-accent: #E27689;
+	--color-border: #ddd;
+	--color-link-underline: rgba(128, 128, 128, 0.5);
+	--color-text-icon: #888;
+
+	/* Buttons / focus */
+	--color-primary: #8ebebc;
+	--color-primary-hover: #9ececc;
+	--color-primary-active: #7eaeac;
+
+	/* Sidebar (#header) */
+	--color-sidebar-bg: #222729;
+	--color-sidebar-text: rgba(255, 255, 255, 0.5);
+	--color-sidebar-icon: #41484c;
+	--color-sidebar-divider: rgba(255, 255, 255, 0.05);
+	--color-nav-active-bg: rgba(0, 0, 0, 0.15);
+	--color-header-toggle: rgba(128, 136, 144, 0.5);
+	--color-on-dark: #fff;
+
+	/* Main sections */
+	--color-section-one: #81918E;
+	--color-section-two: #f5fafa;
+	--color-section-three: #ecf1f1;
+	--color-section-four: #e8edec;
+	--color-section-dark-text: rgba(255, 255, 255, 0.75);
+
+	/* Footer */
+	--color-footer-bg: #dce3e2;
+	--color-footer-divider: rgba(128, 128, 128, 0.35);
+
+	/* Forms */
+	--color-input-bg: rgba(255, 255, 255, 0.75);
+	--color-input-border: rgba(0, 0, 0, 0.15);
+	--color-placeholder: #555;
+
+	/* Tables */
+	--color-table-stripe: #f4f4f4;
+	--color-table-head-bg: #444;
+	--color-table-foot-bg: #eee;
+
+	/* Shadows & overlays */
+	--color-button-gradient: rgba(0, 0, 0, 0.15);
+	--color-shadow-faint: rgba(0, 0, 0, 0.025);
+	--color-shadow-light: rgba(0, 0, 0, 0.05);
+	--color-shadow: rgba(0, 0, 0, 0.1);
+	--color-shadow-medium: rgba(0, 0, 0, 0.125);
+	--color-shadow-strong: rgba(0, 0, 0, 0.15);
+
+	/* Misc */
+	--color-avatar-placeholder: #f00;
+}
+
+
+.text-icon {
+	color: var(--color-text-icon);
+	transition: color 0.35s ease-in-out;
+}
+
+a:hover .text-icon {
+	color: inherit;
+}
+
 .nowrap {
 	white-space: nowrap;
 }
@@ -131,12 +200,12 @@ input, select, textarea {
 	}
 
 	body {
-		background: #fff;
+		background: var(--color-bg);
 		font-family: 'Source Sans Pro', sans-serif;
 		font-size: 17pt;
 		font-weight: 300;
 		line-height: 1.75em;
-		color: #888;
+		color: var(--color-text);
 	}
 
 		body.is-preload *, body.is-preload *:before, body.is-preload *:after {
@@ -155,12 +224,12 @@ input, select, textarea {
 		font-size: 19pt;
 		font-weight: 300;
 		line-height: 1.75em;
-		color: #888;
+		color: var(--color-text);
 	}
 
 	h1, h2, h3, h4, h5, h6 {
 		font-weight: 300;
-		color: #666;
+		color: var(--color-heading);
 		line-height: 1.5em;
 	}
 
@@ -170,7 +239,7 @@ input, select, textarea {
 	}
 
 		h1 a strong, h2 a strong, h3 a strong, h4 a strong, h5 a strong, h6 a strong {
-			color: #333;
+			color: var(--color-heading-strong);
 		}
 
 	h2 {
@@ -179,11 +248,11 @@ input, select, textarea {
 	}
 
 		h2.alt {
-			color: #888;
+			color: var(--color-text);
 		}
 
 			h2.alt strong {
-				color: #666;
+				color: var(--color-heading);
 			}
 
 	h3 {
@@ -191,7 +260,7 @@ input, select, textarea {
 	}
 
 	header {
-		margin: 0 0 2em 0;
+		margin: 0 0 1.5em 0;
 	}
 
 		header > p {
@@ -199,12 +268,12 @@ input, select, textarea {
 		}
 
 	footer {
-		margin: 2em 0 0 0;
+		margin: 1em 0 0 0;
 	}
 
 	strong, b {
 		font-weight: 300;
-		color: #666;
+		color: var(--color-heading);
 	}
 
 	em, i {
@@ -214,7 +283,7 @@ input, select, textarea {
 	a {
 		text-decoration: none;
 		color: inherit;
-		border-bottom: dotted 1px rgba(128, 128, 128, 0.5);
+		border-bottom: dotted 1px var(--color-link-underline);
 		-moz-transition: color 0.35s ease-in-out, border-bottom-color 0.35s ease-in-out;
 		-webkit-transition: color 0.35s ease-in-out, border-bottom-color 0.35s ease-in-out;
 		-ms-transition: color 0.35s ease-in-out, border-bottom-color 0.35s ease-in-out;
@@ -223,7 +292,7 @@ input, select, textarea {
 	}
 
 		a:hover {
-			color: #E27689;
+			color: var(--color-accent);
 			border-bottom-color: rgba(255, 255, 255, 0);
 		}
 
@@ -241,17 +310,17 @@ input, select, textarea {
 
 	hr {
 		border: 0;
-		border-top: solid 1px #ddd;
+		border-top: solid 1px var(--color-border);
 	}
 
 	blockquote {
-		border-left: solid 0.5em #ddd;
+		border-left: solid 0.5em var(--color-border);
 		padding: 1em 0 1em 2em;
 		font-style: italic;
 	}
 
 	p, ul, ol, dl, table {
-		margin-bottom: 2em;
+		margin-bottom: 1.5em;
 	}
 
 	br.clear {
@@ -1805,7 +1874,7 @@ input, select, textarea {
 		.image.avatar48 {
 			width: 48px;
 			height: 48px;
-			background: #f00;
+			background: var(--color-avatar-placeholder);
 		}
 
 			.image.avatar48 img {
@@ -1902,13 +1971,12 @@ input, select, textarea {
 		display: block;
 		border: 0;
 		outline: 0;
-		background: #fff;
-		background: rgba(255, 255, 255, 0.75);
+		background: var(--color-input-bg);
 		width: 100%;
 		border-radius: 0.35em;
 		padding: 0.75em 1em 0.75em 1em;
-		box-shadow: inset 0 0.1em 0.1em 0 rgba(0, 0, 0, 0.05);
-		border: solid 1px rgba(0, 0, 0, 0.15);
+		box-shadow: inset 0 0.1em 0.1em 0 var(--color-shadow-light);
+		border: solid 1px var(--color-input-border);
 		-moz-transition: all 0.35s ease-in-out;
 		-webkit-transition: all 0.35s ease-in-out;
 		-ms-transition: all 0.35s ease-in-out;
@@ -1922,8 +1990,8 @@ input, select, textarea {
 		form input[type="colorpicker"]:focus,
 		form select:focus,
 		form textarea:focus {
-			box-shadow: 0 0 2px 1px #8ebebc;
-			background: #fff;
+			box-shadow: 0 0 2px 1px var(--color-primary);
+			background: var(--color-bg);
 		}
 
 	form input[type="text"],
@@ -1940,19 +2008,19 @@ input, select, textarea {
 	}
 
 	form ::-webkit-input-placeholder {
-		color: #555 !important;
+		color: var(--color-placeholder) !important;
 	}
 
 	form :-moz-placeholder {
-		color: #555 !important;
+		color: var(--color-placeholder) !important;
 	}
 
 	form ::-moz-placeholder {
-		color: #555 !important;
+		color: var(--color-placeholder) !important;
 	}
 
 	form :-ms-input-placeholder {
-		color: #555 !important;
+		color: var(--color-placeholder) !important;
 	}
 
 	form ::-moz-focus-inner {
@@ -1967,7 +2035,7 @@ input, select, textarea {
 	}
 
 		table tbody tr:nth-child(2n+2) {
-			background: #f4f4f4;
+			background: var(--color-table-stripe);
 		}
 
 		table td {
@@ -1977,8 +2045,8 @@ input, select, textarea {
 		table th {
 			text-align: left;
 			padding: 0.5em 1em 0.5em 1em;
-			color: #fff;
-			background: #222729 url("images/overlay.png");
+			color: var(--color-on-dark);
+			background: var(--color-sidebar-bg) url("images/overlay.png");
 		}
 
 		@media screen and (max-width: 736px) {
@@ -1992,12 +2060,12 @@ input, select, textarea {
 		}
 
 		table thead {
-			background: #444;
-			color: #fff;
+			background: var(--color-table-head-bg);
+			color: var(--color-on-dark);
 		}
 
 		table tfoot {
-			background: #eee;
+			background: var(--color-table-foot-bg);
 		}
 
 /* Button */
@@ -2010,16 +2078,16 @@ input, select, textarea {
 		position: relative;
 		display: inline-block;
 		border-radius: 0.35em;
-		color: #fff !important;
+		color: var(--color-on-dark) !important;
 		text-decoration: none;
 		padding: 0.75em 2.5em 0.75em 2.5em;
-		background-color: #8ebebc;
+		background-color: var(--color-primary);
 		border: 0;
 		cursor: pointer;
-		background-image: -moz-linear-gradient(top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.15)), url("images/overlay.png");
-		background-image: -webkit-linear-gradient(top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.15)), url("images/overlay.png");
-		background-image: -ms-linear-gradient(top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.15)), url("images/overlay.png");
-		background-image: linear-gradient(top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.15)), url("images/overlay.png");
+		background-image: -moz-linear-gradient(top, rgba(0, 0, 0, 0), var(--color-button-gradient)), url("images/overlay.png");
+		background-image: -webkit-linear-gradient(top, rgba(0, 0, 0, 0), var(--color-button-gradient)), url("images/overlay.png");
+		background-image: -ms-linear-gradient(top, rgba(0, 0, 0, 0), var(--color-button-gradient)), url("images/overlay.png");
+		background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), var(--color-button-gradient)), url("images/overlay.png");
 		-moz-transition: background-color 0.35s ease-in-out;
 		-webkit-transition: background-color 0.35s ease-in-out;
 		-ms-transition: background-color 0.35s ease-in-out;
@@ -2031,7 +2099,7 @@ input, select, textarea {
 		input[type="reset"]:hover,
 		button:hover,
 		.button:hover {
-			background-color: #9ececc;
+			background-color: var(--color-primary-hover);
 		}
 
 		input[type="button"]:active,
@@ -2039,18 +2107,18 @@ input, select, textarea {
 		input[type="reset"]:active,
 		button:active,
 		.button:active {
-			background-color: #7eaeac;
+			background-color: var(--color-primary-active);
 		}
 
 /* Item */
 
 	.item {
-		box-shadow: 0 0.05em 0.15em 0 rgba(0, 0, 0, 0.05);
+		box-shadow: 0 0.05em 0.15em 0 var(--color-shadow-light);
 		margin-bottom: 40px;
 	}
 
 		.item header {
-			background: #fff;
+			background: var(--color-bg);
 			margin: 0;
 			padding: 1em 0 1em 0;
 			font-size: 0.8em;
@@ -2111,9 +2179,9 @@ input, select, textarea {
 		-webkit-justify-content: space-between;
 		-ms-justify-content: space-between;
 		justify-content: space-between;
-		background: #222629 url("images/overlay.png");
-		box-shadow: inset -0.25em 0 0.25em 0 rgba(0, 0, 0, 0.1);
-		color: #fff;
+		background: var(--color-sidebar-bg) url("images/overlay.png");
+		box-shadow: inset -0.25em 0 0.25em 0 var(--color-shadow);
+		color: var(--color-on-dark);
 		height: 100%;
 		left: 0;
 		overflow-y: auto;
@@ -2148,7 +2216,7 @@ input, select, textarea {
 		}
 
 			#header .icons a {
-				color: #41484c;
+				color: var(--color-sidebar-icon);
 				-moz-transition: color 0.35s ease-in-out;
 				-webkit-transition: color 0.35s ease-in-out;
 				-ms-transition: color 0.35s ease-in-out;
@@ -2156,7 +2224,7 @@ input, select, textarea {
 			}
 
 				#header .icons a:hover {
-					color: #fff;
+					color: var(--color-on-dark);
 				}
 
 	#logo {
@@ -2168,7 +2236,7 @@ input, select, textarea {
 
 		#logo h1 {
 			position: relative;
-			color: #fff;
+			color: var(--color-on-dark);
 			font-weight: 600;
 			font-size: 1em;
 			line-height: 1em;
@@ -2178,7 +2246,7 @@ input, select, textarea {
 			position: relative;
 			display: block;
 			font-size: 0.6em;
-			color: rgba(255, 255, 255, 0.5);
+			color: var(--color-sidebar-text);
 			line-height: 1.25em;
 			margin: 0.5em 0 0 0;
 		}
@@ -2202,7 +2270,7 @@ input, select, textarea {
 			#nav ul li a {
 				display: block;
 				padding: 0.5em 1.5em 0.5em 1.5em;
-				color: rgba(255, 255, 255, 0.5);
+				color: var(--color-sidebar-text);
 				text-decoration: none;
 				outline: 0;
 				border: 0;
@@ -2221,20 +2289,20 @@ input, select, textarea {
 					#nav ul li a span:before {
 						position: absolute;
 						left: 0;
-						color: #41484c;
+						color: var(--color-sidebar-icon);
 						text-align: center;
 						width: 1.25em;
 						line-height: 1.75em;
 					}
 
 				#nav ul li a.active {
-					background: rgba(0, 0, 0, 0.15);
-					box-shadow: inset 0 0 0.25em 0 rgba(0, 0, 0, 0.125);
-					color: #fff;
+					background: var(--color-nav-active-bg);
+					box-shadow: inset 0 0 0.25em 0 var(--color-shadow-medium);
+					color: var(--color-on-dark);
 				}
 
 					#nav ul li a.active span:before {
-						color: #e27689;
+						color: var(--color-accent);
 					}
 
 /* Footer */
@@ -2242,9 +2310,9 @@ input, select, textarea {
 	#footer {
 		margin-left: 375px;
 		text-align: center;
-		background-color: #dce3e2;
+		background-color: var(--color-footer-bg);
 		padding: 3em 0 4em 0;
-		box-shadow: inset 0 1px 0 0 rgba(0, 0, 0, 0.05), inset 0 0.1em 0.1em 0 rgba(0, 0, 0, 0.025);
+		box-shadow: inset 0 1px 0 0 var(--color-shadow-light), inset 0 0.1em 0.1em 0 var(--color-shadow-faint);
 		font-size: 0.8em;
 	}
 
@@ -2256,7 +2324,7 @@ input, select, textarea {
 			#footer .copyright li {
 				display: inline-block;
 				line-height: 1em;
-				border-left: solid 1px rgba(128, 128, 128, 0.35);
+				border-left: solid 1px var(--color-footer-divider);
 				padding: 0 0 0 0.5em;
 				margin: 0 0 0 0.5em;
 			}
@@ -2276,15 +2344,14 @@ input, select, textarea {
 		#main > section {
 			margin: 0;
 			overflow: hidden;
-			padding: 2em 0;
-			box-shadow: inset 0 1px 0 0 rgba(0, 0, 0, 0.05), inset 0 0.1em 0.1em 0 rgba(0, 0, 0, 0.025);
+			padding: 1em 0;
+			box-shadow: inset 0 1px 0 0 var(--color-shadow-light), inset 0 0.1em 0.1em 0 var(--color-shadow-faint);
 			text-align: center;
 			background-image: url("images/overlay.png");
 		}
 
 			#main > section.dark {
-				color: #ddd;
-				color: rgba(255, 255, 255, 0.75);
+				color: var(--color-section-dark-text);
 			}
 
 				#main > section.dark h2, #main > section.dark h3, #main > section.dark h4, #main > section.dark h5, #main > section.dark h6 {
@@ -2292,12 +2359,12 @@ input, select, textarea {
 				}
 
 				#main > section.dark strong {
-					color: #fff;
+					color: var(--color-on-dark);
 					border-color: inherit;
 				}
 
 				#main > section.dark a {
-					color: #fff;
+					color: var(--color-on-dark);
 					border-color: inherit;
 				}
 
@@ -2312,20 +2379,20 @@ input, select, textarea {
 			}
 
 			#main > section.one {
-				background-color: #81918E;
+				background-color: var(--color-section-one);
 				background-image: url("../../images/banner.jpg");
 			}
 
 			#main > section.two {
-				background-color: #f5fafa;
+				background-color: var(--color-section-two);
 			}
 
 			#main > section.three {
-				background-color: #ecf1f1;
+				background-color: var(--color-section-three);
 			}
 
 			#main > section.four {
-				background-color: #e8edec;
+				background-color: var(--color-section-four);
 			}
 
 /* Wide */
@@ -2505,8 +2572,8 @@ input, select, textarea {
 				width: 275px;
 				z-index: 10002;
 				width: 275px;
-				background: #222729 url("images/overlay.png");
-				box-shadow: inset -0.25em 0 0.25em 0 rgba(0, 0, 0, 0.125);
+				background: var(--color-sidebar-bg) url("images/overlay.png");
+				box-shadow: inset -0.25em 0 0.25em 0 var(--color-shadow-medium);
 			}
 
 				#header .top {
@@ -2514,8 +2581,8 @@ input, select, textarea {
 				}
 
 				#header .bottom {
-					border-top: solid 1px rgba(255, 255, 255, 0.05);
-					box-shadow: 0 -1px 0 0 rgba(0, 0, 0, 0.15);
+					border-top: solid 1px var(--color-sidebar-divider);
+					box-shadow: 0 -1px 0 0 var(--color-shadow-strong);
 					padding-top: 2em;
 					margin-top: 2em;
 					position: relative;
@@ -2574,9 +2641,9 @@ input, select, textarea {
 					#headerToggle .toggle:before {
 						text-decoration: none;
 						content: '\f0c9';
-						color: #fff;
+						color: var(--color-on-dark);
 						font-size: 18px;
-						background: rgba(128, 136, 144, 0.5);
+						background: var(--color-header-toggle);
 						border-radius: 0.35em;
 						text-align: center;
 						position: absolute;
